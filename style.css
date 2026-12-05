@@ -1,3 +1,8 @@
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 body {
   background: #ffffff;
   color: #000000;
@@ -5,6 +10,7 @@ body {
   font-size: 18px;
   line-height: 1.4;
   margin: 8px;
+  overflow-wrap: break-word;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -24,6 +30,7 @@ h6 { font-size: 0.9em; }
 a {
   color: #0000ee;
   text-decoration: underline;
+  overflow-wrap: anywhere;
 }
 
 a:visited { color: #551a8b; }
@@ -38,6 +45,21 @@ hr {
 ul, ol {
   margin: 1em 0;
   padding-left: 40px;
+}
+
+ul {
+  list-style: none;
+}
+
+ul > li {
+  position: relative;
+}
+
+ul > li::before {
+  content: "▸";
+  position: absolute;
+  left: -1em;
+  color: #0000ee;
 }
 
 li { margin: 0.3em 0; }
